@@ -13,6 +13,9 @@ Things that you need to replace with your own values with have '%' symbols aroun
 
 ***
 
+## Options
+All valid paths support an OPTIONS request
+
 ### Register
 This request creates an account on the server
 
