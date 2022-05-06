@@ -122,8 +122,8 @@ Edits the specified task
 %patch_data% should be replaced by instructions on how to modify the data. Example: `[{"op":"replace", "path":"class", "value":"New class name"}]`, in this example the class value of the task will be modified to be `New class name`  
 
 **Responses:**  
-[200 Ok](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201): Request was successful and the task was edited  
-[404 Not Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400): The specified task was not found  
+[200 Ok](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Request was successful and the task was edited  
+[404 Not Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404): The specified task was not found  
 [400 Bad Request](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400): Some of the information you submited was rejected, the response body will contain information regarding what went wrong  
 [401 Unauthorized](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401): The provided token was invalid  
 [403 Forbidden](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403): You don't have permission to access that task  
@@ -147,3 +147,40 @@ Gets the JSON data for a user from their username (you must have a valid token f
 
 ***
 
+### Delete User
+Deletes the specified user
+
+> DELETE /api/tasks/%user_id% HTTP/1.1  
+> Authorization: Bearer %token%
+
+%token% should be replaced will the bearer token obtained from sending a [login request](https://github.com/CoPokBl/HomeworkTrackerServer/wiki/_new#get-authentication-token-login)  
+
+%user_id% should be replaced with the id of the user who the bearer token belongs to  
+
+**Responses:**  
+[200 No Content](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Request was successful and the task was edited  
+[401 Unauthorized](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401): The provided token was invalid  
+
+***
+
+### Patch User
+Edits the specified user
+
+> PATCH /api/tasks/%user_id% HTTP/1.1  
+> Authorization: Bearer %token%
+> 
+> %patch_data%
+
+%token% should be replaced will the bearer token obtained from sending a [login request](https://github.com/CoPokBl/HomeworkTrackerServer/wiki/_new#get-authentication-token-login)  
+
+%user_id% should be replaced with the id of the user who the bearer token belongs to  
+
+%patch_data% should be replaced by instructions on how to modify the data. Example: `[{"op":"replace", "path":"username", "value":"myFancyNewUsername"}]`, in this example the username of the user will be modified to be `myFancyNewUsername`  
+
+**Responses:**  
+[200 Ok](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200): Request was successful and the user details were edited  
+[409 Conflict](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/409): The specified username is taken  
+[400 Bad Request](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400): The patch data is invalid  
+[401 Unauthorized](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401): The provided token was invalid  
+
+***
