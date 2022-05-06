@@ -54,3 +54,21 @@ This requests gets all of a users tasks
 [401 Unauthorized](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401): The provided token was invalid  
 
 ***
+
+### Put Tasks
+Creates a task or overwrites an existing task
+
+> PUT /api/tasks HTTP/1.1  
+> Authorization: Bearer %token%
+> 
+> %task_json%
+
+%token% should be replaced will the bearer token obtained from sending a [login request](https://github.com/CoPokBl/HomeworkTrackerServer/wiki/_new#get-authentication-token-login)  
+
+%task_json% should be replaced with a JSON object of a task.
+
+**Responses:**  
+[201 Created](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201): Request was successful and the task was created/overwritten  
+[401 Unauthorized](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401): The provided token was invalid  
+
+***
